@@ -1,7 +1,7 @@
 
 from unittest.mock import Mock
 
-from automation.src import scheduler
+from src.automation import scheduler
 
 
 def test_run_stage_success():
@@ -15,7 +15,10 @@ def test_run_stage_success():
 
 def test_run_stage_retry_success(monkeypatch):
     stage = Mock(
-        side_effect=[Exception("Temporary error"), None]
+        side_effect=[
+            Exception("Temporary error"),
+            None
+        ]
     )
 
     monkeypatch.setattr(scheduler.time, "sleep", Mock())
@@ -27,7 +30,9 @@ def test_run_stage_retry_success(monkeypatch):
 
 
 def test_run_stage_permanent_failure(monkeypatch):
-    stage = Mock(side_effect=Exception("Permanent error"))
+    stage = Mock(
+        side_effect=Exception("Permanent error")
+    )
 
     monkeypatch.setattr(scheduler.time, "sleep", Mock())
 
@@ -47,7 +52,9 @@ def test_pipeline_success():
 
 
 def test_pipeline_failure(monkeypatch):
-    pipeline = Mock(side_effect=Exception("ETL failed"))
+    pipeline = Mock(
+        side_effect=Exception("ETL failed")
+    )
 
     monkeypatch.setattr(scheduler.time, "sleep", Mock())
 
